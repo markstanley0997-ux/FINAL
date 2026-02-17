@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FORGE IMPACT ACADEMY – Government Leadership Registration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+--black:#0a0a0a;
+--gold:#d4af37;
+--gold-soft:#b9982f;
+--gray:#bcbcbc;
+}
+
+*{box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+
+body{
+background:radial-gradient(circle at top,#222,#000);
+color:#fff;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:760px;
+background:linear-gradient(145deg,#0b0b0b,#141414);
+border-radius:18px;
+padding:35px;
+box-shadow:0 0 45px rgba(212,175,55,.25);
+border:1px solid var(--gold);
+}
+
+header{text-align:center;margin-bottom:25px}
+header h1{color:var(--gold);letter-spacing:3px;font-size:30px}
+header p{color:#aaa;font-size:14px}
+
+/* Progress */
+.progress-wrap{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:30px;
+position:relative;
+}
+.progress-wrap::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+width:100%;
+height:3px;
+background:#333;
+z-index:0;
+}
+.progress-bar{
+position:absolute;
+top:50%;
+left:0;
+height:3px;
+background:var(--gold);
+z-index:1;
+width:0%;
+transition:.4s ease;
+}
+.step-circle{
+width:36px;height:36px;border-radius:50%;
+background:#111;border:2px solid #444;
+display:flex;align-items:center;justify-content:center;
+color:#777;font-weight:bold;z-index:2;
+transition:.3s;
+}
+.step-circle.active{
+border-color:var(--gold);
+color:var(--gold);
+box-shadow:0 0 10px rgba(212,175,55,.6);
+}
+
+.step{display:none;animation:fade .4s ease}
+.step.active{display:block}
+
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+label{display:block;margin-top:15px;color:var(--gold);font-size:13px;letter-spacing:.5px}
+input,textarea,select{
+width:100%;
+margin-top:6px;
+padding:13px;
+background:#0e0e0e;
+border-radius:6px;
+border:1px solid #444;
+color:#fff;
+transition:.2s;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+
+.checkbox-group label{color:#ccc;font-size:14px}
+
+.buttons{
+display:flex;justify-content:space-between;margin-top:30px;
+}
+
+button{
+background:linear-gradient(135deg,var(--gold),var(--gold-soft));
+border:none;color:#000;
+padding:12px 30px;
+border-radius:30px;
+font-weight:bold;
+cursor:pointer;
+letter-spacing:.5px;
+transition:.3s;
+}
+button:hover{transform:translateY(-1px);box-shadow:0 0 12px rgba(212,175,55,.6)}
+.secondary{
+background:transparent;color:var(--gold);border:1px solid var(--gold)
+}
+
+#success{display:none;text-align:center}
+.zoom-box{
+margin-top:20px;
+border:1px solid var(--gold);
+padding:20px;
+border-radius:10px;
+background:#0c0c0c;
+}
+
+footer{text-align:center;margin-top:25px;color:#888;font-size:12px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>FORGE IMPACT ACADEMY</h1>
+<p>Government Leadership Registration</p>
+</header>
+
+<div class="progress-wrap">
+<div class="progress-bar" id="bar"></div>
+<div class="step-circle active">1</div>
+<div class="step-circle">2</div>
+<div class="step-circle">3</div>
+<div class="step-circle">4</div>
+</div>
+
+<form id="forgeForm" action="https://formsubmit.co/chrisfloresbelgium@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+
+<!-- STEP 1 -->
+<div class="step active">
+<label>Full Name</label><input name="Full Name" required>
+<label>Country / City</label><input name="Country / City">
+<label>Organization</label><input name="Organization">
+<label>Role / Position</label><input name="Role">
+
+<div class="buttons"><div></div><button type="button" onclick="next()">Next</button></div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step">
+<label>Email</label><input type="email" name="Email" required>
+<label>Phone / WhatsApp</label><input name="Phone">
+<label>Leadership Challenge</label><textarea name="Challenge"></textarea>
+<label>Growth Area</label>
+<select name="Growth Area">
+<option>Leadership</option><option>Business</option><option>Ministry</option>
+<option>Personal Development</option><option>Team</option>
+</select>
+
+<div class="buttons"><button type="button" class="secondary" onclick="prev()">Back</button><button type="button" onclick="next()">Next</button></div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step">
+<label>Nation / Community</label><textarea name="Nation"></textarea>
+<label>Expectations</label><textarea name="Expectations"></textarea>
+<label>Open to collaboration?</label>
+<select name="Collaboration"><option>Yes</option><option>No</option></select>
+
+<div class="buttons"><button type="button" class="secondary" onclick="prev()">Back</button><button type="button" onclick="next()">Next</button></div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step">
+<label>How can we help?</label>
+<div class="checkbox-group">
+<label><input type="checkbox" name="Support[]" value="Leadership"> Leadership Development</label>
+<label><input type="checkbox" name="Support[]" value="Coaching"> Coaching & Mentoring</label>
+<label><input type="checkbox" name="Support[]" value="Ministry"> Ministry Structure</label>
+<label><input type="checkbox" name="Support[]" value="Business"> Business Guidance</label>
+<label><input type="checkbox" name="Support[]" value="Training"> Training & Certification</label>
+<label><input type="checkbox" name="Support[]" value="Partnership"> Strategic Partnerships</label>
+<label><input type="checkbox" name="Support[]" value="Nation"> Nation Transformation</label>
+</div>
+
+<label>Your Message</label><textarea name="Message"></textarea>
+
+<div class="buttons"><button type="button" class="secondary" onclick="prev()">Back</button><button type="submit">Complete Registration</button></div>
+</div>
+
+</form>
+
+<div id="success">
+<h2 style="color:var(--gold)">Registration Complete</h2>
+<div class="zoom-box">
+<p><b>Date:</b> March 5</p>
+<p><b>Time:</b> 8:00 PM (Belgium)</p>
+<p><b>Zoom:</b> https://zoom.us/j/84474883997</p>
+<p><b>ID:</b> 844 7488 3997</p>
+<p><b>Passcode:</b> 690203</p>
+</div>
+</div>
+
+<footer>© 2026 Forge Impact Coaching Academy</footer>
+</div>
+
+<script>
+let step=0;
+const steps=document.querySelectorAll(".step");
+const circles=document.querySelectorAll(".step-circle");
+const bar=document.getElementById("bar");
+
+function update(){
+steps.forEach(s=>s.classList.remove("active"));
+circles.forEach(c=>c.classList.remove("active"));
+steps[step].classList.add("active");
+circles[step].classList.add("active");
+bar.style.width=(step/3)*100+"%";
+}
+function next(){if(step<3){step++;update()}}
+function prev(){if(step>0){step--;update()}}
+
+document.getElementById("forgeForm").addEventListener("submit",()=>{
+setTimeout(()=>{
+document.getElementById("forgeForm").style.display="none";
+document.getElementById("success").style.display="block";
+},700);
+});
+</script>
+
+</body>
+</html>
